@@ -5,6 +5,8 @@ A puppet tool that is easy. Drop a cut-out picture, grab a paw, and it dances to
 ## Install
 Go to **Releases**, download `PuppetMoves_…_x64-setup.exe` and run it. Windows may say "Windows protected your PC" because the app isn't signed: click **More info → Run anyway**.
 
+The illustrated manual is in [docs/PuppetMoves manual.pdf](docs/PuppetMoves%20manual.pdf).
+
 ## In four steps
 1. **Drop a PNG** with a transparent background. The feet are anchored right away.
 2. **Set up**: click **pins** (P) on the paws, drag a **zone** (Z) over the upper body, another one over the head.
