@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: media:; connect-src media:; style-src 'self' 'unsafe-inline'">
+<title>PuppetMoves</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="icon.png" alt="" class="logo">
+  <div class="brand"><b>PuppetMoves</b><small id="ver"></small></div>
+  <button id="new" title="Start again (Ctrl+N)">New</button><button id="open" title="Open a project (Ctrl+O)">Open…</button><button id="save" title="Save the project (Ctrl+S, Shift = under a new name)">Save project</button>
+  <div class="seg" id="mode"><button data-m="rig" title="Place pins and zones (1)"><i>1</i>Set up</button><button data-m="move" title="Make it dance (2)"><i>2</i>Dance</button></div>
+  <span class="grow"></span>
+  <button id="undo" title="Undo (Ctrl+Z)">↶</button><button id="redo" title="Redo (Ctrl+Y)">↷</button><button id="export" class="go" title="Ctrl+E">Export…</button>
+</header>
+<main>
+  <aside id="left">
+    <section><h2>Character</h2><button id="pic">Picture…</button><div id="picname"></div>
+      <label class="sw line" title="Keeps the bottom of the picture on the ground"><input type="checkbox" id="feet"><i></i>Keep feet anchored</label>
+      <label class="sw line" title="Stops every part before it turns to rubber. Switch it off to go crazy."><input type="checkbox" id="limits"><i></i>Limits</label></section>
+    <section id="secTools"><h2>Tools</h2><div id="tools">
+      <button data-t="select" title="Move things around (V)"><svg viewBox="0 0 30 24"><path class="f" d="M9 3 22 13 15.5 14 12.5 21Z"/></svg>Select</button>
+      <button data-t="pin" title="Click on the picture to add a pin (P)"><svg viewBox="0 0 30 24"><circle cx="15" cy="9" r="6" class="f"/><path d="M15 15v7"/></svg>Pin</button>
+      <button data-t="zone" title="Drag a box over a body part to move it as one piece (Z)"><svg viewBox="0 0 30 24"><path stroke-dasharray="4 3" d="M4 4h22v16H4z"/></svg>Zone</button>
+      <button data-t="lasso" title="Draw around a tail, an ear... (O)"><svg viewBox="0 0 30 24"><path stroke-dasharray="4 3" d="M6 14C2 6 12 2 18 4s10 5 7 10-15 7-19 0Z"/></svg>Lasso</button>
+      <button data-t="still" title="Drag a box over a part that must not move (S)"><svg viewBox="0 0 30 24"><path d="M8 11h14v10H8zM11 11V7a4 4 0 0 1 8 0v4"/></svg>Keep still</button>
+      <button data-t="cut" title="Draw a line where two parts touch but should come apart (C)"><svg viewBox="0 0 30 24"><path d="M4 20 24 5M4 5l20 15"/><circle cx="4.5" cy="20" r="3"/><circle cx="4.5" cy="4.5" r="3"/></svg>Cut line</button></div></section>
+    <section class="fill"><h2>Parts <span id="pcount"></span></h2><div id="plist"></div></section>
+    <section id="secM"><h2>Music <span id="sure"></span></h2><div class="row0"><button id="song" title="The song, or only a kick track at the same tempo. It is for timing, your export stays silent unless you want it.">Song or kick…</button><button id="songx" title="Remove the song" hidden>✕</button></div><div id="sname"></div>
+      <div class="ctl"><span>Tempo</span><input type="number" id="bpm" min="40" max="240" step="0.01"><button id="half" title="Half the tempo">÷2</button><button id="dbl" title="Double the tempo">×2</button><button id="tap" title="Tap along with the beat (T)">Tap</button></div>
+      <div class="ctl" id="firstrow"><span>First beat</span><button id="fl" title="A little earlier (5 ms)">◂</button><button id="fr" title="A little later (5 ms)">▸</button><button id="fh" title="Half a beat later, when it dances between the kicks">+½</button><button id="fb" title="One beat later, when In should be on another beat">+1</button></div>
+      <div class="ctl" id="volrow"><span>Volume</span><input type="range" id="vol" min="0" max="100"></div><label class="sw line" id="clickrow"><input type="checkbox" id="click"><i></i>Click on every beat</label></section>
+    <section id="secB"><h2>Background <button id="bon" class="mini" title="Show or hide it here"></button></h2>
+      <div class="seg" id="bkind"><button data-b="none" title="Nothing behind it">None</button><button data-b="color">Colour</button><button data-b="file" title="A picture or a video clip">File…</button></div>
+      <div id="bcolor" class="ctl"><span>Colour</span><input type="color" id="bcol"></div><div id="bname"></div><small id="bnote"></small></section>
+  </aside>
+  <section id="stage"><canvas id="cv"></canvas><div id="chip"></div><div id="tip" hidden></div>
+    <div id="zoom"><button id="fit" title="Whole picture (F). The wheel zooms, the middle button moves the picture.">Fit</button><span id="zval"></span></div>
+    <div id="empty"><h1>Drop your character here</h1><p>A cut-out picture with a transparent background (PNG). The song can be dropped here too.</p></div>
+    <div id="busy" hidden><p id="busytext"></p><div class="bar"><i id="busybar"></i></div></div></section>
+  <aside id="right"></aside>
+</main>
+<footer>
+  <div id="poserow"><div id="poses"></div><div id="pact"></div><span class="grow"></span>
+    <div id="popt"><label class="sw" title="In, Stop 1, In, Stop 2, In. Off = In, Stop 1, Stop 2, In."><input type="checkbox" id="back"><i></i>Back to In between stops</label>
+      <div class="ctl"><span>Loop</span><div class="seg" id="rounds"><button data-r="1">1×</button><button data-r="2">2×</button><button data-r="4">4×</button><button data-r="8">8×</button></div></div><small id="looplen"></small></div></div>
+  <div id="transport">
+    <span id="time"></span><span class="grow"></span>
+    <button id="rec" title="Move parts by hand while the song plays (R)">● Record moves</button><button id="first" title="Back to In (Home)">⇤</button><button id="play" class="round" title="Play / stop (Space)">▶</button><button id="key" title="Keep the selected part here at this moment (K)">◆ Keyframe</button>
+    <span class="grow"></span><div class="seg" id="fps"><button data-f="24">24 fps</button><button data-f="30">30 fps</button></div>
+  </div>
+  <canvas id="tl"></canvas><div id="hint"></div>
+</footer>
+<div id="modal" hidden><div class="card"><h1 id="mtitle"></h1>
+  <div id="mopt"><div class="ctl"><span>Play it</span><button id="rl">−</button><input type="number" id="rep" min="1" max="200"><button id="rm">+</button><span id="repinfo"></span></div>
+    <label class="sw line" title="Off: the last picture leads into the first one, so the file loops without a hiccup."><input type="checkbox" id="endin"><i></i>Finish with one more picture back on In</label>
+    <label class="sw line" id="wsrow"><input type="checkbox" id="wsong"><i></i>Put the song in the MP4</label></div>
+  <div id="mpick">
+    <button data-x="png"><svg viewBox="0 0 60 40"><path class="c" d="M4 4h13v8H4zM30 4h13v8H30zM17 12h13v8H17zM43 12h13v8H43zM4 20h13v8H4zM30 20h13v8H30zM17 28h13v8H17zM43 28h13v8H43z"/><rect x="4" y="4" width="52" height="32" rx="3"/></svg><b>Transparent PNGs</b><small>One picture per frame, in a folder</small></button>
+    <button data-x="mov"><svg viewBox="0 0 60 40"><path class="c" d="M4 4h13v8H4zM30 4h13v8H30zM17 12h13v8H17zM43 12h13v8H43zM4 20h13v8H4zM30 20h13v8H30zM17 28h13v8H17zM43 28h13v8H43z"/><rect x="4" y="4" width="52" height="32" rx="3"/><path class="f" d="M25 12 38 20 25 28Z"/></svg><b>Transparent MOV</b><small>One file for your editor (ProRes 4444)</small></button>
+    <button data-x="mp4"><svg viewBox="0 0 60 40"><rect x="4" y="4" width="52" height="32" rx="3"/><path class="f" d="M25 12 38 20 25 28Z"/></svg><b>Finished MP4</b><small id="mp4note"></small></button></div>
+  <div class="bar" id="mbar" hidden><i></i></div><p id="mmsg"></p><div class="row"><button id="mshow" hidden>Show in folder</button><button id="mclose">Cancel</button></div></div></div>
+<script src="../vendor/delaunator.min.js"></script><script src="../rig.js"></script><script src="../motion.js"></script><script src="stage.js"></script><script src="app.js"></script>
+</body>
+</html>

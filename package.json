@@ -1,0 +1,63 @@
+{
+  "name": "puppetmoves",
+  "productName": "PuppetMoves",
+  "version": "1.0.0",
+  "description": "A puppet tool that is easy: pins, zones and stops, dancing to the beat.",
+  "main": "src/main.js",
+  "author": "Ireground",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/motion.test.js && node test/rig.test.js && node test/engine.test.js",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.ireground.puppetmoves",
+    "productName": "PuppetMoves",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "fileAssociations": [
+      {
+        "ext": "puppet",
+        "name": "PuppetMoves project",
+        "description": "PuppetMoves project",
+        "icon": "build/icon.ico"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PuppetMoves",
+      "artifactName": "PuppetMoves_${version}_x64-setup.exe",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    }
+  }
+}
