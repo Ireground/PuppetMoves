@@ -1,7 +1,7 @@
 {
   "name": "puppetmoves",
   "productName": "PuppetMoves",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A puppet tool that is easy: pins, zones and stops, dancing to the beat.",
   "main": "src/main.js",
   "author": "Ireground",

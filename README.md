@@ -34,7 +34,7 @@ Drop a song, or only a kick track at the same tempo. The tempo and the first bea
 
 ## By hand
 - **Record** (R): grab a part, the loop starts, and your move is recorded until you let go. Do the next part on the next pass. *Smooth* works afterwards.
-- **Keyframes**: click on the timeline and drag a part. It becomes a touch-up on top of the dance that fades out one beat before and after; drag or delete the diamonds to change that.
+- **Keyframes**: click on the timeline and drag a part. It becomes a touch-up on top of the dance that fades out one beat before and after; drag or delete the diamonds to change that. **Shift + drag a diamond** squeezes or stretches all diamonds of the selected parts together; the far end stays put.
 - Linked pins share one row. The small arrow opens it for single pins.
 
 ## Export
